@@ -53,3 +53,18 @@ target_include_directories("${CMAKE_PROJECT_NAME}" PUBLIC "${CMAKE_CURRENT_SOURC
 target_link_libraries("${CMAKE_PROJECT_NAME}" PRIVATE glm glfw 
 	glad stb_image stb_truetype imgui)
 
+#--------------------------------------------------------------#
+#    Now You can use relative path also for resources files    #
+#--------------------------------------------------------------#
+
+# To solve relative path working problem 
+set(RESOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources")
+
+add_custom_command(TARGET "${CMAKE_PROJECT_NAME}" POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${RESOURCE_DIR}"
+    "$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/resources"
+)
+
+# Use relative path for runtime
+target_compile_definitions("${CMAKE_PROJECT_NAME}" PUBLIC RESOURCES_PATH="./resources/")

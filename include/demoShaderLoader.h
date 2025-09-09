@@ -5,19 +5,37 @@ struct Shader
 {
 	GLuint id = 0;
 
-	bool loadShaderProgramFromData(const char *vertexShaderData, const char *fragmentShaderData);
-	bool loadShaderProgramFromData(const char *vertexShaderData,
-		const char *geometryShaderData, const char *fragmentShaderData);
+	bool b_LoadShaderProgramFromData
+	(
+		const char* vertex_shader_data,
+		const char* fragment_shader_data
+	);
 
-	bool loadShaderProgramFromFile(const char *vertexShader, const char *fragmentShader);
-	bool loadShaderProgramFromFile(const char *vertexShader,
-		const char *geometryShader, const char *fragmentShader);
+	bool b_LoadShaderProgramFromData
+	(
+		const char* vertex_shader_data,
+		const char* geometry_shader_data,
+		const char* fragment_shader_data
+	);
 
-	void bind();
+	bool b_loadShaderProgramFromFile
+	(
+		const char* vertex_shader,
+		const char* fragment_shader
+	);
+
+	bool b_loadShaderProgramFromFile
+	(
+		const char* vertex_shader,
+		const char* geometry_shader,
+		const char* fragment_shader
+	);
+
+	void bind() const;
 
 	void clear();
 
-	GLint getUniform(const char *name);
+	GLint GetUniform(const char* name) const;
 };
 
-GLint getUniform(GLuint shaderId, const char *name);
+GLint GetUniform(GLuint shader_id, const char* name);
